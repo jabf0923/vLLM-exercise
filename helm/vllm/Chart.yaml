@@ -1,0 +1,6 @@
+apiVersion: v2
+name: vllm
+description: Helm chart for deploying SmolLM2-135M-Instruct via vLLM
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

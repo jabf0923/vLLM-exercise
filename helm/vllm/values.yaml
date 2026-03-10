@@ -1,0 +1,20 @@
+replicaCount: 1
+
+image:
+  repository: vllm/vllm-openai-cpu
+  tag: "latest-x86_64"
+  pullPolicy: Always
+
+model: "HuggingFaceTB/SmolLM2-135M-Instruct"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests:
+    cpu: "2"
+    memory: 4Gi
+  limits:
+    cpu: "4"
+    memory: 14Gi

@@ -1,0 +1,28 @@
+image:
+  repository: "768238137119.dkr.ecr.us-east-2.amazonaws.com/fastapi-qa"
+  tag: "latest"
+  pullPolicy: Always
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ""
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+
+vllmServiceUrl: "http://vllm-service:8000"
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
